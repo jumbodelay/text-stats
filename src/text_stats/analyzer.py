@@ -1,6 +1,7 @@
 """Core text analysis helpers."""
 
 import re
+from collections import Counter
 
 from .models import TextStats
 
@@ -42,3 +43,13 @@ def analyze(text: str) -> TextStats:
         lines=count_lines(text),
         unique_words=len(set(tokens)),
     )
+
+
+def top_words(text: str, limit: int = 5, *, case_sensitive: bool = False) -> list[tuple[str, int]]:
+    """Return the most common words in deterministic order."""
+
+    tokens = WORD_PATTERN.findall(normalize_text(text))
+    if not case_sensitive:
+        tokens = [word.lower() for word in tokens]
+    counts = Counter(tokens)
+    return sorted(counts.items(), key=lambda item: (-item[1], item[0]))[: max(limit, 0)]
