@@ -31,7 +31,14 @@ def main(argv: list[str] | None = None) -> int:
     """Run the command-line application."""
 
     args = build_parser().parse_args(argv)
-    text = read_text(args.file) if args.file else sys.stdin.read()
+    try:
+        text = read_text(args.file) if args.file else sys.stdin.read()
+    except FileNotFoundError:
+        print(f"text-stats: file not found: {args.file}", file=sys.stderr)
+        return 2
+    except UnicodeDecodeError:
+        print(f"text-stats: file is not valid UTF-8: {args.file}", file=sys.stderr)
+        return 2
     stats = analyze(text, case_sensitive=args.case_sensitive)
     common = top_words(text, args.top, case_sensitive=args.case_sensitive)
     if args.json:
