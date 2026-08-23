@@ -1,6 +1,7 @@
 """Command-line interface for text-stats."""
 
 import argparse
+import sys
 
 from .analyzer import analyze
 from .io import read_text
@@ -13,7 +14,11 @@ def build_parser() -> argparse.ArgumentParser:
         prog="text-stats",
         description="Count characters, words, and lines in text.",
     )
-    parser.add_argument("file", help="UTF-8 text file to analyze")
+    parser.add_argument(
+        "file",
+        nargs="?",
+        help="UTF-8 text file to analyze; omit to read standard input",
+    )
     return parser
 
 
@@ -21,7 +26,8 @@ def main(argv: list[str] | None = None) -> int:
     """Run the command-line application."""
 
     args = build_parser().parse_args(argv)
-    stats = analyze(read_text(args.file))
+    text = read_text(args.file) if args.file else sys.stdin.read()
+    stats = analyze(text)
     print(f"Characters: {stats.characters}")
     print(f"Words: {stats.words}")
     print(f"Lines: {stats.lines}")
