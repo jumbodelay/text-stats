@@ -33,10 +33,12 @@ def count_lines(text: str) -> int:
     return 0 if not normalized else normalized.count("\n") + 1
 
 
-def analyze(text: str) -> TextStats:
+def analyze(text: str, *, case_sensitive: bool = False) -> TextStats:
     """Return all basic text measurements in one object."""
 
-    tokens = [word.lower() for word in WORD_PATTERN.findall(normalize_text(text))]
+    tokens = WORD_PATTERN.findall(normalize_text(text))
+    if not case_sensitive:
+        tokens = [word.lower() for word in tokens]
     return TextStats(
         characters=count_characters(text),
         words=count_words(text),

@@ -23,6 +23,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--json", action="store_true", help="print JSON output")
     parser.add_argument("--top", type=int, default=0, metavar="N", help="show N common words")
+    parser.add_argument("--case-sensitive", action="store_true", help="preserve word case")
     return parser
 
 
@@ -31,8 +32,8 @@ def main(argv: list[str] | None = None) -> int:
 
     args = build_parser().parse_args(argv)
     text = read_text(args.file) if args.file else sys.stdin.read()
-    stats = analyze(text)
-    common = top_words(text, args.top)
+    stats = analyze(text, case_sensitive=args.case_sensitive)
+    common = top_words(text, args.top, case_sensitive=args.case_sensitive)
     if args.json:
         payload = asdict(stats)
         if common:
