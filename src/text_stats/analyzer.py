@@ -35,8 +35,10 @@ def count_lines(text: str) -> int:
 def analyze(text: str) -> TextStats:
     """Return all basic text measurements in one object."""
 
+    tokens = [word.lower() for word in WORD_PATTERN.findall(normalize_text(text))]
     return TextStats(
         characters=count_characters(text),
         words=count_words(text),
         lines=count_lines(text),
+        unique_words=len(set(tokens)),
     )

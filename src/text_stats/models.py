@@ -10,3 +10,4 @@ class TextStats:
     characters: int
     words: int
     lines: int
+    unique_words: int
