@@ -2,6 +2,8 @@
 
 import re
 
+from .models import TextStats
+
 WORD_PATTERN = re.compile(r"\b[\w'-]+\b", re.UNICODE)
 
 
@@ -28,3 +30,13 @@ def count_lines(text: str) -> int:
 
     normalized = normalize_text(text)
     return 0 if not normalized else normalized.count("\n") + 1
+
+
+def analyze(text: str) -> TextStats:
+    """Return all basic text measurements in one object."""
+
+    return TextStats(
+        characters=count_characters(text),
+        words=count_words(text),
+        lines=count_lines(text),
+    )
