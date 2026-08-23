@@ -1,0 +1,3 @@
+Python is simple.
+Python is readable.
+Small tools are useful.
