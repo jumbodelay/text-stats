@@ -21,3 +21,10 @@ def count_words(text: str) -> int:
     """Count word-like tokens, including apostrophes and hyphens."""
 
     return len(WORD_PATTERN.findall(normalize_text(text)))
+
+
+def count_lines(text: str) -> int:
+    """Count logical lines and treat empty text as zero lines."""
+
+    normalized = normalize_text(text)
+    return 0 if not normalized else normalized.count("\n") + 1
